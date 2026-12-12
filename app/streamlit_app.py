@@ -312,7 +312,7 @@ with tab2:
                 return 'background-color: #fff3cd'
 
         st.dataframe(
-            vb_df.style.applymap(highlight_result, subset=['Result']),
+            vb_df.style.map(highlight_result, subset=['Result']),
             use_container_width=True,
             hide_index=True
         )
