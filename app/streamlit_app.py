@@ -195,8 +195,9 @@ with tab1:
         st.markdown("<br>", unsafe_allow_html=True)
         st.markdown("<h3 style='text-align: center;'>VS</h3>", unsafe_allow_html=True)
     with col3:
-        away_team = st.selectbox("Away Team", [t for t in teams if t != home_team],
-                                 index=([t for t in teams if t != home_team].index('Marseille') if 'Marseille' in teams else 0))
+        away_options = [t for t in teams if t != home_team]
+        away_team = st.selectbox("Away Team", away_options,
+                                 index=away_options.index('Marseille') if 'Marseille' in away_options else 0)
 
     # Find match in predictions
     match = predictions[
